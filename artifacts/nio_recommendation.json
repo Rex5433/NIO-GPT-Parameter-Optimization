@@ -1,0 +1,45 @@
+{
+    "nio": {
+        "layers": 5,
+        "embed_dim": 320,
+        "heads": 8,
+        "mlp_ratio": 4,
+        "bias": true,
+        "learning_rate": 0.0005000000864459346,
+        "batch_size": 8,
+        "dropout": 0.20000000298023224,
+        "epoch": 20,
+        "parameter_count": 6329280,
+        "pred_val_loss": 1.5940024852752686,
+        "pred_perplexity": 4.92341544241779,
+        "ensemble_std": 0.0014389376156032085,
+        "objective": 1.7166293859481812
+    },
+    "random_baseline": {
+        "layers": 4,
+        "embed_dim": 384,
+        "heads": 12,
+        "mlp_ratio": 3,
+        "bias": true,
+        "learning_rate": 0.0004999999999999999,
+        "batch_size": 8,
+        "dropout": 0.2,
+        "epoch": 18,
+        "parameter_count": 6114048,
+        "pred_val_loss": 1.6066055297851562,
+        "pred_perplexity": 4.985858123811953,
+        "ensemble_std": 0.0022048382088541985,
+        "objective": 1.7200273275375366
+    },
+    "settings": {
+        "n_starts": 12,
+        "nio_steps": 250,
+        "nio_lr": 0.08,
+        "random_trials_per_seed": 3000,
+        "baseline_seeds": 3,
+        "max_parameters": 12000000,
+        "parameter_weight": 0.08,
+        "epoch_weight": 0.08,
+        "uncertainty_weight": 0.3
+    }
+}
