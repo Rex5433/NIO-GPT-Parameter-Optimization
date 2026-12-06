@@ -1,4 +1,4 @@
-
+﻿
 from nio import optimize
 from pydantic import Field
 from fastapi.staticfiles import StaticFiles
@@ -9,6 +9,10 @@ from pydantic import BaseModel
 from regression import predict, metadata, ARTIFACTS
 import json
 import math
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+FRONTEND = ROOT / "frontend"
 
 app = FastAPI(
     title="HYPER - GPT Parameter Optimization",
@@ -121,3 +125,4 @@ def run_optimization(config: NIORequest):
 
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
+
