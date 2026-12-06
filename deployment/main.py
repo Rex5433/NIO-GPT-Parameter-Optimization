@@ -82,17 +82,26 @@ def get_recommendation():
 def health():
     return {"status": "online", "model": "loaded"}
 
-FRONTEND = ARTIFACTS.parent / "deployment" / "frontend"
-
-app.mount(
-    "/static",
-    StaticFiles(directory=str(FRONTEND)),
-    name="static"
-)
-
 @app.get("/")
 def home():
-    return FileResponse(FRONTEND / "index.html")
+    return FileResponse(ROOT / "index.html")
+
+
+@app.get("/static/{filename}")
+def frontend_files(filename: str):
+
+    allowed_files = {
+        "style.css",
+        "app.js",
+        "evaluation.png",
+        "nio_progress.png",
+        "nio_penalties.png"
+    }
+
+    if filename not in allowed_files:
+        raise HTTPException(404, "File not found")
+
+    return FileResponse(FRONTEND / filename)
 
 class NIORequest(BaseModel):
     max_parameters: int = Field(12000000, ge=1, le=12000000)
