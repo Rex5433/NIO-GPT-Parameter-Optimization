@@ -1,7 +1,22 @@
 const $ = id => document.getElementById(id);
 const labels = {layers:'Transformer layers',embed_dim:'Embedding dimension',heads:'Attention heads',mlp_ratio:'MLP ratio',bias:'Bias',log10_learning_rate:'Learning rate',batch_size:'Batch size',dropout:'Dropout',epoch:'Epochs'};
 const defaults={layers:5,embed_dim:320,heads:8,mlp_ratio:4,bias:1,log10_learning_rate:Math.log10(.0005),batch_size:8,dropout:.2,epoch:20};
-async function api(path,options){const r=await fetch(path,options);const data=await r.json();if(!r.ok)throw new Error(typeof data.detail==='string'?data.detail:JSON.stringify(data.detail||data));return data;}
+const API_BASE = "https://nio-gpt-parameter-optimization-fastapi.onrender.com";
+
+async function api(path, options) {
+    const response = await fetch(API_BASE + path, options);
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            typeof data.detail === "string"
+                ? data.detail
+                : JSON.stringify(data.detail || data)
+        );
+    }
+
+    return data;
+}
 function format(v){return typeof v==='number'?Number(v.toPrecision(7)).toString():String(v);}
 function card(parent,label,value){const d=document.createElement('div');d.className='result';const s=document.createElement('span');s.textContent=label;const b=document.createElement('strong');b.textContent=format(value);d.append(s,b);parent.append(d);}
 async function init(){try{await api('/health');$('status').textContent='● Model online';const meta=await api('/metadata');for(const key of meta.feature_order){const label=document.createElement('label');label.textContent=labels[key]||key;const select=document.createElement('select');select.name=key;for(const value of meta.input_space[key].allowed_values){const opt=document.createElement('option');opt.value=value;opt.textContent=key==='bias'?(value?'Enabled':'Disabled'):key==='log10_learning_rate'?format(10**value):format(value);if(Math.abs(value-defaults[key])<1e-6)opt.selected=true;select.append(opt);}label.append(select);$('fields').append(label);}const dims=document.querySelector('[name=embed_dim]'),heads=document.querySelector('[name=heads]');function compatible(){for(const o of heads.options)o.disabled=Number(dims.value)%Number(o.value)!==0;if(heads.selectedOptions[0]?.disabled)heads.value=[...heads.options].find(o=>!o.disabled)?.value||'';}dims.addEventListener('change',compatible);compatible();$('predict-button').disabled=false;}catch(e){$('status').textContent='Connection error';$('predict-error').textContent=e.message;}}
