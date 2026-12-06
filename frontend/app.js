@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 const labels = {layers:'Transformer layers',embed_dim:'Embedding dimension',heads:'Attention heads',mlp_ratio:'MLP ratio',bias:'Bias',log10_learning_rate:'Learning rate',batch_size:'Batch size',dropout:'Dropout',epoch:'Epochs'};
 const defaults={layers:5,embed_dim:320,heads:8,mlp_ratio:4,bias:1,log10_learning_rate:Math.log10(.0005),batch_size:8,dropout:.2,epoch:20};
-const API_BASE = "https://nio-gpt-parameter-optimization-fastapi.onrender.com";
+const API_BASE = "https://hyper-nio.onrender.com";
 
 async function api(path, options) {
     const response = await fetch(API_BASE + path, options);
